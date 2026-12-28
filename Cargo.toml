@@ -1,0 +1,10 @@
+[package]
+name = "mini-rt-proto"
+version = "0.1.0"
+edition = "2021"
+
+[features]
+default = []
+buggy = []
+
+[dependencies]

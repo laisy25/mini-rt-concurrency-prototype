@@ -1,0 +1,93 @@
+===== target: semaphore_spec (buggy) =====
+   Compiling mini-rt-proto v0.1.0 (/work)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.58s
+     Running tests/semaphore_spec.rs (/tmp/target/debug/deps/semaphore_spec-73aa3446748f1872)
+
+running 10 tests
+test basic_acquire_and_release ... ok
+test cancel_after_grant_returns_permits ... FAILED
+test cancel_before_grant_does_not_leak ... FAILED
+test close_drains_waiters_and_zeroes_pool ... FAILED
+test close_still_honours_already_granted_waiter ... ok
+test close_wakes_waiters_with_the_external_thread_safe_waker ... ok
+test granted_permit_is_handed_to_the_next_waiter_on_cancel ... FAILED
+test new_acquire_cannot_barge_past_queued_waiter ... FAILED
+test permit_release_does_not_call_wakers_while_holding_the_lock ... ok
+test close_does_not_call_wakers_while_holding_the_lock ... FAILED
+
+failures:
+
+---- cancel_after_grant_returns_permits stdout ----
+
+thread 'cancel_after_grant_returns_permits' panicked at tests/semaphore_spec.rs:126:5:
+granted permit was not returned when the future was dropped
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- cancel_before_grant_does_not_leak stdout ----
+
+thread 'cancel_before_grant_does_not_leak' panicked at tests/semaphore_spec.rs:104:5:
+permit leaked: a fresh acquire is still pending after cancel
+
+---- close_drains_waiters_and_zeroes_pool stdout ----
+
+thread 'close_drains_waiters_and_zeroes_pool' panicked at tests/semaphore_spec.rs:186:5:
+assertion `left == right` failed
+  left: 1
+ right: 0
+
+---- granted_permit_is_handed_to_the_next_waiter_on_cancel stdout ----
+
+thread 'granted_permit_is_handed_to_the_next_waiter_on_cancel' panicked at tests/semaphore_spec.rs:164:5:
+assertion `left == right` failed
+  left: 0
+ right: 1
+
+---- new_acquire_cannot_barge_past_queued_waiter stdout ----
+
+thread 'new_acquire_cannot_barge_past_queued_waiter' panicked at tests/semaphore_spec.rs:53:5:
+expected Pending
+
+---- close_does_not_call_wakers_while_holding_the_lock stdout ----
+
+thread 'close_does_not_call_wakers_while_holding_the_lock' panicked at tests/semaphore_spec.rs:275:19:
+close() called a waker while holding the internal lock
+
+
+failures:
+    cancel_after_grant_returns_permits
+    cancel_before_grant_does_not_leak
+    close_does_not_call_wakers_while_holding_the_lock
+    close_drains_waiters_and_zeroes_pool
+    granted_permit_is_handed_to_the_next_waiter_on_cancel
+    new_acquire_cannot_barge_past_queued_waiter
+
+test result: FAILED. 4 passed; 6 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.00s
+
+error: test failed, to rerun pass `--test semaphore_spec`
+===== semaphore_spec exit: 101 =====
+===== target: executor_spec (buggy) =====
+   Compiling mini-rt-proto v0.1.0 (/work)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.29s
+     Running tests/executor_spec.rs (/tmp/target/debug/deps/executor_spec-869005174cfa76d8)
+
+running 2 tests
+test self_wake_from_poll_is_not_lost ... FAILED
+test wake_from_another_thread_reschedules ... ok
+
+failures:
+
+---- self_wake_from_poll_is_not_lost stdout ----
+
+thread 'self_wake_from_poll_is_not_lost' panicked at tests/executor_spec.rs:43:5:
+task self-woke during poll and was never polled again
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    self_wake_from_poll_is_not_lost
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--test executor_spec`
+===== executor_spec exit: 101 =====
+exit=1

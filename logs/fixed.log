@@ -1,0 +1,33 @@
+===== target: semaphore_spec (fixed) =====
+   Compiling mini-rt-proto v0.1.0 (/work)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.32s
+     Running tests/semaphore_spec.rs (/tmp/target/debug/deps/semaphore_spec-67690dd284fa942d)
+
+running 10 tests
+test basic_acquire_and_release ... ok
+test cancel_after_grant_returns_permits ... ok
+test cancel_before_grant_does_not_leak ... ok
+test close_drains_waiters_and_zeroes_pool ... ok
+test close_still_honours_already_granted_waiter ... ok
+test close_does_not_call_wakers_while_holding_the_lock ... ok
+test granted_permit_is_handed_to_the_next_waiter_on_cancel ... ok
+test close_wakes_waiters_with_the_external_thread_safe_waker ... ok
+test new_acquire_cannot_barge_past_queued_waiter ... ok
+test permit_release_does_not_call_wakers_while_holding_the_lock ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+===== semaphore_spec exit: 0 =====
+===== target: executor_spec (fixed) =====
+   Compiling mini-rt-proto v0.1.0 (/work)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.29s
+     Running tests/executor_spec.rs (/tmp/target/debug/deps/executor_spec-fa445f51479af452)
+
+running 2 tests
+test self_wake_from_poll_is_not_lost ... ok
+test wake_from_another_thread_reschedules ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+===== executor_spec exit: 0 =====
+exit=0
